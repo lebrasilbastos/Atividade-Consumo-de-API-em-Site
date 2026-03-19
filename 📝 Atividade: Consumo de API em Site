@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Consumo de APIs</title>
+  <style>
+    body { font-family: Arial; margin: 0; background: #f4f4f4; }
+    header { background: #333; color: white; padding: 15px; text-align: center; }
+    section { padding: 20px; margin: 20px; background: white; border-radius: 10px; }
+    h2 { color: #333; }
+    .card { background: #eee; padding: 10px; margin: 10px 0; border-radius: 8px; }
+    img { width: 80px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Site com Consumo de APIs</h1>
+</header>
+
+<section>
+  <h2>Pokémon</h2>
+  <div id="pokemon"></div>
+</section>
+
+<section>
+  <h2>Rick and Morty</h2>
+  <div id="rick"></div>
+</section>
+
+<section>
+  <h2>Harry Potter</h2>
+  <div id="hp"></div>
+</section>
+
+<script>
+
+fetch('https://pokeapi.co/api/v2/pokemon?limit=5')
+  .then(response => response.json())
+  .then(data => {
+    const pokemonDiv = document.getElementById('pokemon');
+    data.results.forEach(poke => {
+      fetch(poke.url)
+        .then(res => res.json())
+        .then(p => {
+          pokemonDiv.innerHTML += `
+            <div class="card">
+              <p><strong>Nome:</strong> ${p.name}</p>
+              <img src="${p.sprites.front_default}" />
+            </div>
+          `;
+        });
+    });
+  });
+
+fetch('https://rickandmortyapi.com/api/character')
+  .then(response => response.json())
+  .then(data => {
+    const rickDiv = document.getElementById('rick');
+    data.results.slice(0,5).forEach(char => {
+      rickDiv.innerHTML += `
+        <div class="card">
+          <p><strong>Nome:</strong> ${char.name}</p>
+          <p><strong>Status:</strong> ${char.status}</p>
+          <img src="${char.image}" />
+        </div>
+      `;
+    });
+  });
+
+fetch('https://hp-api.onrender.com/api/characters')
+  .then(response => response.json())
+  .then(data => {
+    const hpDiv = document.getElementById('hp');
+    data.slice(0,5).forEach(char => {
+      hpDiv.innerHTML += `
+        <div class="card">
+          <p><strong>Nome:</strong> ${char.name}</p>
+          <p><strong>Casa:</strong> ${char.house || 'Desconhecida'}</p>
+          ${char.image ? `<img src="${char.image}" />` : ''}
+        </div>
+      `;
+    });
+  });
+
+</script>
+
+</body>
+</html>
